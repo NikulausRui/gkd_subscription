@@ -1,7 +1,7 @@
 {
   "id": 9527,
   "name": "GKD 手机应用精简合并订阅",
-  "version": 20261210,
+  "version": 20261211,
   "author": "local-merge",
   "checkUpdateUrl": "./merged-gkd.version.json5",
   "supportUri": "https://github.com/",
@@ -3101,207 +3101,321 @@
       "name": "抖音",
       "groups": [
         {
-          "key": 0,
-          "name": "青少年模式",
-          "matchTime": 10000,
-          "actionMaximum": 1,
-          "resetMatch": "app",
-          "rules": "Button[text=`开启青少年模式`] + * > Button[text!=null]",
-          "enable": false
-        },
-        {
           "key": 1,
-          "name": "分段广告-关闭用户推荐",
+          "name": "局部广告",
           "rules": [
             {
-              "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
-              "matches": "[id=\"com.ss.android.ugc.aweme:id/desc\"][text=\"减少此类推荐\"]",
-              "snapshotUrls": "https://i.gkd.li/import/12520962"
-            },
-            {
-              "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
-              "matches": "[text=\"换一个\"] - FrameLayout[clickable=true] > ImageView[clickable=true]",
-              "snapshotUrls": [
-                "https://i.gkd.li/import/12520943"
-              ]
-            },
-            {
-              "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
-              "matches": "[text=\"你可能感兴趣\"] < LinearLayout + [text=\"隐藏\"][clickable=true]",
-              "snapshotUrls": [
-                "https://i.gkd.li/import/12675396"
-              ]
-            },
-            {
-              "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
-              "matches": "[text=\"朋友推荐\"] +(2) @FrameLayout > [desc=\"不感兴趣\"]",
-              "snapshotUrls": "https://i.gkd.li/import/12675129"
-            },
-            {
-              "activityIds": "com.ss.android.ugc.aweme.friends.ui.RawAddFriendsActivity",
-              "matches": "[text=\"朋友推荐\"] < LinearLayout + FrameLayout > [desc=\"关闭\"][clickable=true]",
-              "snapshotUrls": "https://i.gkd.li/import/12675245"
+              "fastQuery": true,
+              "activityIds": ".live.LivePlayActivity",
+              "matches": "@View[clickable=true][width<80&&height<80] +2 View >4 [text=\"立即查看\"][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/7c97fdc7-9de0-403d-9817-e43da0eb8a31",
+              "snapshotUrls": "https://i.gkd.li/i/22743677"
             }
           ],
           "enable": false
         },
         {
-          "key": 2,
-          "name": "全屏广告-关闭朋友推荐弹窗",
-          "fastQuery": true,
-          "activityIds": [
-            "com.ss.android.ugc.aweme.main.MainActivity"
-          ],
-          "rules": "[text=\"朋友推荐\"] +2 [id=\"com.ss.android.ugc.aweme:id/close\"]",
-          "snapshotUrls": [
-            "https://i.gkd.li/import/12525387",
-            "https://i.gkd.li/import/12525389"
-          ],
-          "enable": false
-        },
-        {
-          "key": 3,
-          "name": "更新提示",
-          "fastQuery": true,
-          "actionMaximum": 1,
-          "resetMatch": "app",
-          "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
-          "rules": "@[text=\"以后再说\"] +2 [text=\"立即升级\"]",
-          "snapshotUrls": [
-            "https://i.gkd.li/import/12534016",
-            "https://i.gkd.li/import/13328599"
-          ],
-          "enable": false
-        },
-        {
-          "key": 4,
-          "name": "局部广告-首页左上角广告",
-          "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
-          "rules": "ViewGroup + FrameLayout[id=null] > FrameLayout[childCount=2][id!=null] > ImageView[desc=\"关闭\"][clickable=true][id!=null]",
-          "snapshotUrls": "https://i.gkd.li/import/12749276",
-          "enable": false
-        },
-        {
-          "key": 5,
-          "name": "全屏广告-广告弹窗",
-          "fastQuery": true,
-          "rules": "[id=\"android:id/content\"] >2 RelativeLayout[childCount<=5] > @ImageView[clickable=true][id!=null] - TextView[text=\"广告\"][id!=null]",
-          "snapshotUrls": "https://i.gkd.li/import/12769137",
-          "enable": false
-        },
-        {
-          "key": 6,
-          "fastQuery": true,
-          "actionMaximum": 1,
-          "resetMatch": "app",
-          "name": "全屏广告-去商店评分",
-          "desc": "点击[取消]",
-          "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
-          "rules": "@[text=\"取消\"] +2 [text=\"五星好评\"]",
-          "snapshotUrls": "https://i.gkd.li/import/13053628",
-          "exampleUrls": "https://github.com/gkd-kit/inspect/assets/38517192/4554c785-39e0-4eac-9cfb-f1b1c2976008",
-          "enable": false
-        },
-        {
-          "key": 7,
-          "enable": false,
-          "fastQuery": true,
-          "name": "全屏广告-设置无声进入抖音",
-          "desc": "点击[拒绝]",
-          "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
-          "rules": "@[text=\"拒绝\"] + [text=\"去设置\"]",
-          "snapshotUrls": "https://i.gkd.li/import/13256087"
-        },
-        {
-          "enable": false,
-          "key": 10,
-          "name": "权限提示-请求开启通知提示信息",
-          "desc": "自动点击“暂不”",
-          "actionMaximum": 1,
-          "resetMatch": "app",
-          "fastQuery": true,
-          "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
-          "rules": [
-            {
-              "name": "顶部卡片",
-              "matches": "@[text=\"暂不\"][focusable=true] < LinearLayout - LinearLayout >(2) [text=\"开启朋友通知\"]",
-              "snapshotUrls": "https://i.gkd.li/import/12675129"
-            },
-            {
-              "name": "半幅弹窗",
-              "matches": "[text=\"及时获得消息提醒\"] +2 [text=\"暂不开启\"]",
-              "snapshotUrls": "https://i.gkd.li/import/13669790"
-            }
-          ]
-        },
-        {
-          "enable": false,
           "key": 11,
           "name": "功能类-自动勾选原图",
           "desc": "聊天发送图片时自动勾选原图",
-          "fastQuery": true,
-          "activityIds": "com.ss.android.ugc.aweme.im.sdk.media.choose.MediaChooseActivity",
-          "rules": "[text=\"原图\"][desc=\"未选中/复选框 原图\"]",
-          "snapshotUrls": [
-            "https://i.gkd.li/import/12846036",
-            "https://i.gkd.li/import/12846040"
-          ]
-        },
-        {
-          "enable": false,
-          "key": 12,
-          "name": "全屏广告-休息提醒",
-          "fastQuery": true,
-          "rules": [
-            {
-              "matches": "[text=\"可进入使用管理助手更改设置\"] -2 Button[text=\"取消\"]",
-              "snapshotUrls": [
-                "https://i.gkd.li/import/13241564",
-                "https://i.gkd.li/import/13372604"
-              ]
-            },
-            {
-              "matches": "[text=\"管理使用时间\"] + Button[text=\"忽略提醒\"]",
-              "snapshotUrls": "https://i.gkd.li/import/13372725"
-            }
-          ]
-        },
-        {
-          "key": 13,
-          "name": "功能类-添加快捷方式到桌面",
           "actionMaximum": 1,
-          "resetMatch": "app",
           "rules": [
             {
-              "name": "搜索快捷方式",
-              "activityIds": "com.ss.android.ugc.aweme.search.activity.SearchResultActivity",
-              "action": "back",
-              "matches": "ViewGroup[desc=\"添加搜索到桌面\"]",
-              "snapshotUrls": "https://i.gkd.li/import/13338556"
-            },
-            {
-              "name": "商城快捷方式",
-              "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
-              "matches": "[text=\"添加抖音商城到桌面\"] +2 LinearLayout > [text=\"不感兴趣\"]",
-              "snapshotUrls": "https://i.gkd.li/import/13669682"
+              "fastQuery": true,
+              "activityIds": ".im.business.mediaselectpage.choose.MediaChooseActivity",
+              "matches": "@LinearLayout[clickable=true] > [text=\"原图\"]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/18637952",
+                "https://i.gkd.li/i/18637948"
+              ]
             }
           ],
           "enable": false
         },
         {
-          "key": 14,
-          "name": "全屏广告-视频播放中途插入的打招呼界面",
-          "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
-          "rules": "FrameLayout > @[desc=\"关闭\"] + ViewGroup > [text$=\"打个招呼\"]",
-          "snapshotUrls": "https://i.gkd.li/import/13379307",
+          "key": 12,
+          "name": "其他-休息提醒",
+          "fastQuery": true,
+          "rules": [
+            {
+              "key": 1,
+              "matches": "@[text=\"取消\"] + [text*=\"提醒我\"]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/13241564",
+                "https://i.gkd.li/i/14160675"
+              ]
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 13,
+          "name": "全屏广告-小组件弹窗",
+          "desc": "关闭弹窗",
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "key": 1,
+              "name": "商城快捷方式",
+              "fastQuery": true,
+              "activityIds": [
+                ".main.MainActivity",
+                ".live.LiveDummyActivity"
+              ],
+              "matches": "[text=\"添加抖音商城到桌面\"] +2 LinearLayout > [text=\"不感兴趣\"]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/13669682",
+                "https://i.gkd.li/i/14740312"
+              ]
+            },
+            {
+              "key": 2,
+              "name": "搜索组件",
+              "fastQuery": true,
+              "activityIds": ".search.activity.SearchResultActivity",
+              "matches": "[text=\"暂不开启\"][clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/14325749"
+            },
+            {
+              "key": 3,
+              "name": "火花桌面小组件",
+              "fastQuery": true,
+              "activityIds": ".main.MainActivity",
+              "action": "back",
+              "matches": "[text=\"添加火花桌面小组件\"]",
+              "exampleUrls": "https://e.gkd.li/c3980f6b-5459-45fe-b317-5bdc561319dc",
+              "snapshotUrls": "https://i.gkd.li/i/18009276"
+            }
+          ],
           "enable": false
         },
         {
           "key": 15,
-          "name": "全屏广告-关闭商城推荐",
-          "desc": "点击【不感兴趣】",
-          "rules": "@[text=\"不感兴趣\"][clickable=true] + [text=\"去商城搜索更多\"]",
-          "snapshotUrls": "https://i.gkd.li/import/13800207",
+          "name": "全屏广告",
+          "rules": [
+            {
+              "key": 0,
+              "fastQuery": true,
+              "activityIds": ".main.MainActivity",
+              "anyMatches": [
+                "FlattenUIText[text=\"不感兴趣\"][visibleToUser=true]",
+                "@[text=\"不感兴趣\"] - FrameLayout >2 [text*=\"也关注了\"][visibleToUser=true]"
+              ],
+              "snapshotUrls": [
+                "https://i.gkd.li/i/13800207",
+                "https://i.gkd.li/i/13996724",
+                "https://i.gkd.li/i/14661956"
+              ],
+              "excludeSnapshotUrls": "https://i.gkd.li/i/23833191"
+            },
+            {
+              "key": 1,
+              "fastQuery": true,
+              "activityIds": [
+                ".live.LiveDummyActivity",
+                ".commerce.sdk.MallContainerActivity",
+                "com.bytedance.android.shopping.store.tabkit.container.TabKitActivity"
+              ],
+              "matches": [
+                "FlattenUIText[text*=\"首页商城\"]",
+                "FlattenUIText[text=\"去看看\"]",
+                "FlattenUIText[text=\"知道了\"]"
+              ],
+              "snapshotUrls": [
+                "https://i.gkd.li/i/14533732",
+                "https://i.gkd.li/i/14969825",
+                "https://i.gkd.li/i/14969835"
+              ]
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 19,
+          "name": "权限提示-通讯录权限",
+          "desc": "点击[拒绝]",
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".main.MainActivity",
+              "matches": [
+                "[text*=\"通讯录\"]",
+                "[text=\"拒绝\"]"
+              ],
+              "exampleUrls": "https://m.gkd.li/57941037/8f70418d-92f0-4264-83fd-a680350c478e",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/14735280",
+                "https://i.gkd.li/i/16171391"
+              ]
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 20,
+          "name": "青少年模式",
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "key": 0,
+              "excludeActivityIds": ".setting.ui.SettingCommonProtocolActivity",
+              "matches": [
+                "[text*=\"青少年\" || text*=\"未成年\"][text*=\"模式\"]",
+                "[text=\"关闭\" || text=\"不再提醒\"]"
+              ],
+              "snapshotUrls": [
+                "https://i.gkd.li/i/14321107",
+                "https://i.gkd.li/i/14473006",
+                "https://i.gkd.li/i/17726070",
+                "https://i.gkd.li/i/18638030"
+              ],
+              "excludeSnapshotUrls": [
+                "https://i.gkd.li/i/14917848",
+                "https://i.gkd.li/i/17610958"
+              ]
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 21,
+          "name": "权限提示-定位权限",
+          "desc": "直接关闭所有类似形状窗口",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "activityIds": ".search.activity.SearchResultActivity",
+          "rules": [
+            {
+              "key": 0,
+              "name": "弹窗",
+              "action": "back",
+              "matches": "[id=\"com.ss.android.ugc.aweme:id/rootview\"]",
+              "snapshotUrls": "https://i.gkd.li/i/13755373"
+            },
+            {
+              "key": 1,
+              "name": "顶部横条",
+              "activityIds": ".search.activity.SearchResultActivity",
+              "matches": "@ImageView[clickable=true] - [text^=\"开启定位\"]",
+              "snapshotUrls": "https://i.gkd.li/i/13755718"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 22,
+          "name": "全屏广告-汽水音乐VIP",
+          "desc": "点击关闭",
+          "rules": [
+            {
+              "key": 0,
+              "fastQuery": true,
+              "activityIds": [
+                ".dsp.MusicLunaActivity",
+                ".dsp.playpage.singlepage.subpage.MusicDspSubPlayerActivity"
+              ],
+              "matches": "ScrollView - @ImageView[index=1][childCount=0][visibleToUser=true][width<100][height<100] <2 View < View < ViewGroup < ViewGroup < [id=\"android:id/content\"]",
+              "exampleUrls": "https://e.gkd.li/4c57ee77-2189-4b3b-be0b-430fac8853c2",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/18100285",
+                "https://i.gkd.li/i/18100454",
+                "https://i.gkd.li/i/18100477"
+              ]
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 23,
+          "name": "其他-个性化推荐弹窗",
+          "desc": "点击[稍后再说]",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".main.MainActivity",
+              "matches": [
+                "[text*=\"个性化推荐\"][visibleToUser=true]",
+                "[text=\"稍后再说\"][visibleToUser=true]"
+              ],
+              "exampleUrls": "https://e.gkd.li/987234ad-de0f-40d8-b7dd-d3c600609949",
+              "snapshotUrls": "https://i.gkd.li/i/18633134"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 24,
+          "name": "全屏广告-视频推荐广告",
+          "desc": "通过返回操作跳过广告",
+          "rules": [
+            {
+              "key": 0,
+              "fastQuery": true,
+              "activityIds": ".main.MainActivity",
+              "matches": "FlattenUIText[text=\"不感兴趣\"][visibleToUser=true]",
+              "snapshotUrls": "https://i.gkd.li/i/20035670"
+            },
+            {
+              "key": 1,
+              "fastQuery": true,
+              "action": "back",
+              "activityIds": ".main.MainActivity",
+              "matches": [
+                "[desc^=\"已选中\"] > [text=\"推荐\"][visibleToUser=true]",
+                "([text$=\"广告\"][vid=\"desc\"][visibleToUser=true]) || (ImageView[childCount=0] + [text=\"应用\" || text=\"购物\" || text=\"游戏\"][visibleToUser=true])"
+              ],
+              "snapshotUrls": [
+                "https://i.gkd.li/i/21142063",
+                "https://i.gkd.li/i/21142589",
+                "https://i.gkd.li/i/21142249",
+                "https://i.gkd.li/i/21142871"
+              ]
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 26,
+          "name": "功能类-自动领取别人发的红包",
+          "rules": [
+            {
+              "key": 0,
+              "fastQuery": true,
+              "activityIds": ".main.MainActivity",
+              "matches": "FrameLayout[getChild(0).desc$=\"的头像\"] + ViewGroup >3 @FrameLayout > [text=\"抖音红包\"][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/6c963e99-1a74-40a5-bf84-a9353c27acdb",
+              "snapshotUrls": "https://i.gkd.li/i/22761277",
+              "excludeSnapshotUrls": "https://i.gkd.li/i/22849224"
+            },
+            {
+              "preKeys": [
+                0
+              ],
+              "key": 1,
+              "fastQuery": true,
+              "activityIds": ".fund.redpacket.RedPacketReceiveActivity",
+              "matches": "@FrameLayout[clickable=true][width=height] -2 [text=\"大吉大利\"][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/e8b822c1-c289-4802-85a4-994093024b24",
+              "snapshotUrls": "https://i.gkd.li/i/22761510"
+            },
+            {
+              "preKeys": [
+                1
+              ],
+              "fastQuery": true,
+              "activityIds": ".fund.redpacket.RedPacketReceiveActivity",
+              "matches": "[vid=\"iv_back\"][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/f92c1412-8111-40bc-8188-24f2c004c55c",
+              "snapshotUrls": "https://i.gkd.li/i/22761554"
+            }
+          ],
           "enable": false
         }
       ]
@@ -3363,339 +3477,261 @@
         {
           "key": 0,
           "name": "分段广告-朋友圈广告",
-          "desc": "点击卡片广告右上角,直接关闭/出现菜单,确认关闭",
-          "enable": false,
+          "desc": "点击/关闭广告",
+          "fastQuery": true,
           "activityIds": [
-            ".plugin.sns.ui.SnsTimeLineUI",
             ".plugin.sns.ui.improve.ImproveSnsTimelineUI",
+            ".plugin.sns.ui.SnsTimeLineUI",
             ".plugin.profile.ui.ContactInfoUI"
           ],
           "rules": [
             {
               "key": 0,
               "fastQuery": true,
-              "matches": [
-                "@LinearLayout[clickable=true] > [text=\"广告\" || text=\"廣告\" || text=\"Sponsored\"][visibleToUser=true]"
-              ],
+              "actionCd": 800,
+              "position": {
+                "left": "width * 0.9400",
+                "top": "width * 0.0393"
+              },
+              "name": "第一段 点击朋友圈广告",
+              "matches": "[vid=\"kbe\"][childCount=2][visibleToUser=true]",
               "snapshotUrls": [
-                "https://i.gkd.li/i/13000395",
-                "https://i.gkd.li/i/12905837",
                 "https://i.gkd.li/i/13791200",
-                "https://i.gkd.li/i/16568338"
+                "https://i.gkd.li/i/16568338",
+                "https://i.gkd.li/i/19644924"
               ]
             },
             {
               "key": 1,
-              "fastQuery": true,
-              "actionDelay": 300,
-              "position": {
-                "left": "width * 0.9223",
-                "top": "height * 0.5"
-              },
-              "anyMatches": [
-                "@LinearLayout >2 [text=\"广告\"][visibleToUser=false]",
-                "RecyclerView > FrameLayout[childCount=1] > RelativeLayout > FrameLayout > LinearLayout > LinearLayout > LinearLayout > @LinearLayout[childCount=2][getChild(0).getChild(0).text!=null] > LinearLayout[index=1][clickable=false][visibleToUser=false]"
-              ],
-              "snapshotUrls": [
-                "https://i.gkd.li/i/14783802",
-                "https://i.gkd.li/i/15531539",
-                "https://i.gkd.li/i/19665911"
-              ],
-              "excludeSnapshotUrls": "https://i.gkd.li/i/19717709"
-            },
-            {
-              "key": 2,
-              "matches": "[name$=\"RecyclerView\"||name$=\"ListView\"] >(1,2) RelativeLayout >3 LinearLayout > LinearLayout > LinearLayout[childCount=2] > LinearLayout[index=1][clickable=true][visibleToUser=true]",
-              "snapshotUrls": [
-                "https://i.gkd.li/i/14647413",
-                "https://i.gkd.li/i/19633571"
-              ]
-            },
-            {
-              "preKeys": [
-                0,
-                1,
-                2
-              ],
-              "key": 25,
-              "name": "点击[关闭]",
-              "fastQuery": true,
-              "anyMatches": [
-                "[text^=\"关闭\" || text*=\"Close\" || text=\"關閉此廣告\"][clickable=true][visibleToUser=true]",
-                "@LinearLayout[clickable=true] > [text=\"关闭该广告\" || text*=\"Close\"][visibleToUser=true]",
-                "@LinearLayout[index=1][clickable=true] <2 * < * - [text*=\"广告\"]",
-                "@[text=\"关闭该广告\"] -2 [text^=\"对这条广告不感兴趣\"][visibleToUser=true]"
-              ],
+              "actionCd": 500,
+              "name": "点击[关闭广告]",
+              "matches": "@[clickable=true][index=1||index=2][visibleToUser=true] <<(3,4,6) [childCount>3][visibleToUser=true] - ImageView[text=null] < LinearLayout[childCount=2&&index=0][top>250]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/13926578",
-                "https://i.gkd.li/i/15531274",
-                "https://i.gkd.li/i/14207480",
                 "https://i.gkd.li/i/15137016",
-                "https://i.gkd.li/i/13791202",
-                "https://i.gkd.li/i/14783820",
-                "https://i.gkd.li/i/15284966",
-                "https://i.gkd.li/i/14647839",
-                "https://i.gkd.li/i/19666176",
-                "https://i.gkd.li/i/19633486"
-              ]
-            },
-            {
-              "preKeys": [
-                25
-              ],
-              "key": 50,
-              "name": "点击[关闭]",
-              "matches": "[text=\"直接关闭\" || text=\"Close\" || text=\"关闭广告\"][clickable=true]",
-              "snapshotUrls": [
+                "https://i.gkd.li/i/18817451",
+                "https://i.gkd.li/i/19650367",
+                "https://i.gkd.li/i/19650629",
                 "https://i.gkd.li/i/12663984",
-                "https://i.gkd.li/i/12905846",
-                "https://i.gkd.li/i/14647940",
-                "https://i.gkd.li/i/14783534"
-              ],
-              "excludeSnapshotUrls": "https://i.gkd.li/i/28927197"
-            },
-            {
-              "preKeys": [
-                50
-              ],
-              "key": 75,
-              "name": "点击[确认]",
-              "fastQuery": true,
-              "matches": "@[text=\"确认\"][visibleToUser=true] -2 [text=\"不感兴趣原因\"]",
-              "snapshotUrls": "https://i.gkd.li/i/14647940"
+                "https://i.gkd.li/i/14207480",
+                "https://i.gkd.li/i/12907642"
+              ]
             }
-          ]
+          ],
+          "enable": false
         },
         {
           "key": 1,
-          "name": "功能类-登录自动授权",
-          "desc": "微信相关平台扫码登录自动授权",
-          "enable": false,
+          "name": "青少年模式",
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "action": "clickCenter",
+              "activityIds": [
+                ".plugin.finder.ui.FinderHomeAffinityUI",
+                ".plugin.finder.nearby.NearbyUI",
+                ".ui.LauncherUI"
+              ],
+              "matches": "[text^=\"为呵护未成年人健康成长\"] +2 Button",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/18769951",
+                "https://i.gkd.li/i/14896723",
+                "https://i.gkd.li/i/18135103"
+              ]
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 3,
+          "name": "功能类-青少年模式自动点击验证密码",
+          "desc": "点击“验证密码”以申请临时访问",
           "matchTime": 10000,
-          "actionMaximum": 2,
+          "actionMaximum": 1,
+          "fastQuery": true,
           "activityIds": [
-            ".plugin.webwx.ui.ExtDeviceWXLoginUI",
-            "com.tencent.mm.plugin.webview.ui.tools.SDKOAuthUI",
-            "com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI",
-            "com.tencent.mm.ui.LauncherUI",
-            "com.tencent.mm.plugin.base.stub.UIEntryStub"
+            ".plugin.webview.ui.tools.MMWebViewUI",
+            ".plugin.teenmode.ui.AuthorizationRequestUI"
           ],
           "rules": [
             {
               "key": 0,
-              "name": "PC 微信扫码登录",
-              "matches": [
-                "[text^=\"登录 Win\" || text^=\"登录 Mac\" || text^=\"登录桌面\" || text^=\"登入 WeChat\" || text^=\"登入 微信\" || text^=\"Log in to Weixin for\"][visibleToUser=true]",
-                "[text=\"登录\" || text=\"登入\" || text=\"Log In\"][visibleToUser=true]"
-              ],
-              "snapshotUrls": [
-                "https://i.gkd.li/import/13522625",
-                "https://i.gkd.li/import/13522577",
-                "https://i.gkd.li/i/19399694",
-                "https://i.gkd.li/i/22356438",
-                "https://i.gkd.li/i/25315046",
-                "https://i.gkd.li/i/25815630",
-                "https://i.gkd.li/i/26865671"
-              ]
+              "matches": "@LinearLayout[childCount=2] > TextView[text=\"验证密码\"]",
+              "snapshotUrls": "https://i.gkd.li/i/13588338"
             },
             {
               "key": 1,
-              "name": "浏览器扫码登录",
-              "matches": [
-                "[text^=\"获取你的\"||text^=\"取得你的\"||text^=\"申请使用\"||text^=\"請求使用\"]",
-                "[text=\"允许\"||text=\"允許\"]"
-              ],
-              "snapshotUrls": [
-                "https://i.gkd.li/import/13065462",
-                "https://i.gkd.li/import/12663602",
-                "https://i.gkd.li/import/14164920",
-                "https://i.gkd.li/i/15271716",
-                "https://i.gkd.li/i/18809991",
-                "https://i.gkd.li/i/19496823",
-                "https://i.gkd.li/i/21792855",
-                "https://i.gkd.li/i/16972565"
-              ]
+              "matches": "View[desc=\"验证密码\"][clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/13631987"
             },
             {
               "key": 2,
-              "name": "网页版文件传输助手扫码登录",
-              "matches": "[text=\"打开网页版文件传输助手\"||text=\"開啟網頁版檔案傳輸助手\"] + * > Button[text=\"打开\"||text=\"開啟\"]",
-              "snapshotUrls": [
-                "https://i.gkd.li/import/12793745",
-                "https://i.gkd.li/i/20532303"
-              ]
-            },
-            {
-              "key": 3,
-              "name": "微信表情开发平台扫码登录",
-              "matches": "View[desc=\"取消登录\"||desc=\"取消登入\"] - Button[text=\"登录\"||text=\"登入\"]",
-              "snapshotUrls": [
-                "https://i.gkd.li/import/14164954"
-              ]
-            },
-            {
-              "key": 4,
-              "name": "微信红包封面开放平台扫码登录",
-              "matches": "Button[text=\"取消\"] - Button[text=\"确定\"]",
-              "snapshotUrls": [
-                "https://i.gkd.li/import/14164990"
-              ]
-            },
-            {
-              "key": 5,
-              "name": "微信开发者工具扫码登录",
-              "matches": "[desc=\"取消\"] - [desc=\"确认登录\"]",
-              "snapshotUrls": [
-                "https://i.gkd.li/i/14472990"
-              ]
-            },
-            {
-              "key": 6,
-              "name": "微信读书网页版扫码登录",
-              "matches": "[text=\"微信读书网页版\"] +3 Button[text=\"登 录\"]",
-              "snapshotUrls": "https://i.gkd.li/import/12506197"
-            },
-            {
-              "preKeys": [
-                4,
-                6
-              ],
-              "key": 10,
-              "name": "点击[X]返回",
-              "matches": [
-                "[text=\"登录成功\"||text=\"已确定\"]",
-                "ImageView[desc=\"返回\"]"
-              ],
-              "snapshotUrls": [
-                "https://i.gkd.li/import/14193413",
-                "https://i.gkd.li/import/12506201"
-              ]
-            },
-            {
-              "preKeys": [
-                1
-              ],
-              "key": 20,
-              "activityIds": ".plugin.webview.ui.tools.SDKOAuthOtherUI",
-              "matches": [
-                "[text=\"申请获得\"][visibleToUser=true]",
-                "[text=\"允许\"][visibleToUser=true]"
-              ],
-              "snapshotUrls": "https://i.gkd.li/i/24560465"
+              "matches": "WebView[childCount=6] View[index=4] > [text=\"验证密码\"][clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/14050004"
             }
-          ]
+          ],
+          "enable": false
         },
         {
-          "key": 5,
-          "name": "功能类-自动领取红包",
-          "desc": "自动领取私聊红包,群聊红包",
-          "enable": false,
+          "key": 4,
+          "name": "功能类-电脑端登录微信时自动确认登录",
           "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
           "rules": [
             {
               "key": 1,
-              "name": "点击别人发的红包",
               "activityIds": [
-                ".ui.LauncherUI",
-                ".ui.chatting.variants.ChattingMainUI"
+                ".plugin.webview.ui.tools.MMWebViewUI",
+                ".ui.LauncherUI"
               ],
-              "matches": "LinearLayout[childCount=1] >2 @FrameLayout[clickable=true] >3 [childCount=1] <2 LinearLayout +(1,2) RelativeLayout > [text=\"微信红包\"]",
+              "matches": "LinearLayout[childCount=2] > @Button[text=\"登录\" && clickable=true] + TextView[clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/13522577",
+              "exampleUrls": "https://e.gkd.li/3b0a628a-07d2-4d5d-9a78-a64015b1fe7f"
+            },
+            {
+              "key": 2,
+              "matches": "[text=\"验证已通过\"] +2 [text=\"确定\"][clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/19243011"
+            },
+            {
+              "key": 3,
+              "matches": "[text=\"新设备登录提醒\"] +3 [text=\"继续登录\"][clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/20021962"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 5,
+          "name": "功能类-自动授权微信号信息",
+          "desc": "自动允许使用头像昵称等",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "rules": [
+            {
+              "key": 1,
+              "action": "clickCenter",
+              "activityIds": [
+                ".plugin.base.stub.UIEntryStub",
+                ".ui.LauncherUI"
+              ],
+              "matches": [
+                "[text^=\"获取你的\"]",
+                "[text=\"允许\"][clickable=true]"
+              ],
               "snapshotUrls": [
-                "https://i.gkd.li/i/18134826",
-                "https://i.gkd.li/i/24347101",
-                "https://i.gkd.li/i/26586606"
-              ],
-              "excludeSnapshotUrls": [
-                "https://i.gkd.li/i/18134823",
-                "https://i.gkd.li/i/18134833"
+                "https://i.gkd.li/i/12663602",
+                "https://i.gkd.li/i/13065462"
               ]
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 6,
+          "name": "功能类-微信读书网页版扫码登录自动授权",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "activityIds": ".plugin.webview.ui.tools.MMWebViewUI",
+          "rules": [
+            {
+              "key": 1,
+              "action": "clickCenter",
+              "matches": "[text=\"微信读书网页版\"] +3 Button[text=\"登 录\"]",
+              "snapshotUrls": "https://i.gkd.li/i/12506197"
             },
             {
               "preKeys": [
                 1
               ],
               "key": 2,
+              "action": "back",
+              "matches": "[text=\"登录成功\"]",
+              "snapshotUrls": "https://i.gkd.li/i/12506201"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 7,
+          "name": "功能类-自动领取微信红包",
+          "desc": "自动领取私聊红包,群聊红包",
+          "fastQuery": true,
+          "rules": [
+            {
+              "key": 3,
+              "name": "点击别人发的红包",
+              "activityIds": ".ui.LauncherUI",
+              "matches": "@[vid=\"b4t\"][childCount=2] > LinearLayout[childCount=1]",
+              "snapshotUrls": "https://i.gkd.li/i/18134826"
+            },
+            {
+              "preKeys": [
+                3
+              ],
+              "key": 4,
               "name": "点击红包-开",
-              "matchRoot": true,
-              "activityIds": [
-                ".plugin.luckymoney.ui.LuckyMoneyNotHookReceiveUI",
-                ".plugin.luckymoney.ui.LuckyMoneyNewReceiveUI"
-              ],
-              "matches": "@Button[desc=\"开\" || desc=\"開\"] -(2,3) LinearLayout >2 [text$=\"红包\" || text$=\"紅包\"]",
-              "snapshotUrls": [
-                "https://i.gkd.li/i/18134828",
-                "https://i.gkd.li/i/21177180",
-                "https://i.gkd.li/i/25901145",
-                "https://i.gkd.li/i/25315061"
-              ],
+              "activityIds": ".plugin.luckymoney.ui.LuckyMoneyNotHookReceiveUI",
+              "action": "clickCenter",
+              "matches": "[vid=\"iyr\"] +2 [vid=\"j6h\"]",
+              "snapshotUrls": "https://i.gkd.li/i/18134828",
               "excludeSnapshotUrls": "https://i.gkd.li/i/12567698"
             },
             {
               "preKeys": [
-                1,
-                2
+                4
               ],
               "name": "从红包结算界面返回",
-              "activityIds": [
-                ".plugin.luckymoney.ui.LuckyMoneyDetailUI",
-                ".plugin.luckymoney.ui.LuckyMoneyNewDetailUI"
-              ],
-              "matches": "@ImageView[desc=\"返回\"] +n LinearLayout >8 [text$=\"红包\" || text$=\"紅包\"]",
+              "activityIds": ".plugin.luckymoney.ui.LuckyMoneyDetailUI",
+              "matches": "@ImageView <3 [vid=\"izy\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/18134829",
-                "https://i.gkd.li/i/18135031",
-                "https://i.gkd.li/i/23825631",
-                "https://i.gkd.li/i/24414957",
-                "https://i.gkd.li/i/25315062"
+                "https://i.gkd.li/i/18135031"
               ]
             }
-          ]
+          ],
+          "enable": false
         },
         {
-          "key": 6,
-          "name": "分段广告-订阅号文章广告",
-          "desc": "点击下拉框-[关闭此广告]/[不感兴趣]-[与我无关]",
-          "enable": false,
-          "matchRoot": true,
+          "key": 8,
+          "name": "功能类-自动选中发送原图",
+          "desc": "自动选中原图，可手动取消勾选",
+          "rules": [
+            {
+              "key": 1,
+              "activityIds": ".plugin.gallery.ui.AlbumPreviewUI",
+              "action": "clickCenter",
+              "actionDelay": 2000,
+              "matches": "[vid=\"kmg\"] >2 @[desc^=\"未选中\"][clickable=true][focusable=true][visibleToUser=true] + [text=\"原图\"][visibleToUser=true]",
+              "snapshotUrls": "https://i.gkd.li/i/16987145"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 9,
+          "name": "功能类-自动点击[查看原图和视频]",
+          "desc": "自动点击[查看原图和视频]",
+          "fastQuery": true,
+          "actionMaximum": 1,
           "activityIds": [
-            "com.tencent.mm.plugin.brandservice.ui.timeline.preload.ui.TmplWebViewMMUI",
-            ".plugin.brandservice.ui.timeline.preload.ui.TmplWebView",
-            ".plugin.webview.ui.tools.fts.MMSosWebViewUI",
-            ".plugin.webview.ui.tools.MMWebViewUI"
+            ".ui.LauncherUI",
+            ".ui.chatting.gallery.ImageGalleryUI"
           ],
           "rules": [
             {
               "key": 0,
-              "name": "点击「广告」按钮",
-              "excludeMatches": "[text=\"感谢你的反馈\"][visibleToUser=true]",
-              "matches": [
-                "[name$=\".View\"||name$=\".TextView\"][text^=\"广告\"][visibleToUser=true] <n @View < View[childCount=1] <<3 View[childCount=1] <<2 View[childCount=1]"
+              "anyMatches": [
+                "Button[text^=\"查看\"][clickable=true][visibleToUser=true]",
+                "Button[clickable=true][text^=\"查看\"][visibleToUser=true]"
               ],
               "snapshotUrls": [
-                "https://i.gkd.li/import/12642232",
-                "https://i.gkd.li/import/13199281",
-                "https://i.gkd.li/import/14006180",
-                "https://i.gkd.li/import/12714427",
-                "https://i.gkd.li/import/12700183",
-                "https://i.gkd.li/import/12714424",
-                "https://i.gkd.li/import/14293295",
-                "https://i.gkd.li/i/17093010",
-                "https://i.gkd.li/i/14802057",
-                "https://i.gkd.li/i/16798663",
-                "https://i.gkd.li/i/15198413",
-                "https://i.gkd.li/i/15198455",
-                "https://i.gkd.li/i/17276697"
-              ],
-              "excludeSnapshotUrls": [
-                "https://i.gkd.li/import/12678937",
-                "https://i.gkd.li/import/12646837",
-                "https://i.gkd.li/import/12642234",
-                "https://i.gkd.li/import/12722301",
-                "https://i.gkd.li/import/12722331",
-                "https://i.gkd.li/import/14006203",
-                "https://i.gkd.li/import/12701503",
-                "https://i.gkd.li/import/14292844",
-                "https://i.gkd.li/i/15198464"
+                "https://i.gkd.li/i/19638010",
+                "https://i.gkd.li/i/20276198"
               ]
             },
             {
@@ -3703,133 +3739,310 @@
                 0
               ],
               "key": 1,
-              "name": "点击「关闭此广告」",
-              "activityIds": [],
-              "excludeMatches": "[text=\"感谢你的反馈\"][visibleToUser=true]",
-              "matches": "[text*=\"广告\"&&text.length<5] <n View < View >n [text=\"关闭此广告\"][visibleToUser=true]",
+              "matches": "[text=\"我知道了\" && clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/19637941"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 11,
+          "name": "功能类-网页版文件传输助手扫码后自动打开",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "rules": [
+            {
+              "action": "clickCenter",
+              "activityIds": ".ui.LauncherUI",
+              "matches": "TextView + LinearLayout[childCount=2] > @Button[clickable=true] + TextView[clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/12793745"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 19,
+          "name": "功能类-订阅号-展开更早的消息",
+          "rules": [
+            {
+              "key": 0,
+              "fastQuery": true,
+              "activityIds": "com.tencent.mm.plugin.brandservice.ui.timeline.BizTimeLineUI",
+              "matches": "@[clickable=true] > [text=\"展开更早的消息\"]",
+              "snapshotUrls": "https://i.gkd.li/i/13790550"
+            },
+            {
+              "key": 1,
+              "matches": "[desc=\"展开更早的消息\"]",
+              "snapshotUrls": "https://i.gkd.li/i/13790949"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 25,
+          "name": "局部广告-订阅号消息-推荐文章",
+          "desc": "点击关闭",
+          "rules": [
+            {
+              "activityIds": "com.tencent.mm.plugin.brandservice.ui.flutter.BizFlutterTLFlutterViewActivity",
+              "matches": "View[childCount=2] > View[desc$=\"推​荐​\"][childCount=3] > ImageView[index=2][clickable=true][visibleToUser=true]",
+              "snapshotUrls": "https://i.gkd.li/i/14392392"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 26,
+          "name": "功能类-付款后自动点击完成/返回商家",
+          "fastQuery": true,
+          "activityIds": ".framework.app.UIPageFragmentActivity",
+          "rules": [
+            {
+              "matches": "ViewGroup[childCount=1] >2 Button[childCount=2][clickable=true] > ImageView + TextView[text!=null]",
+              "exampleUrls": "https://m.gkd.li/57941037/a5177d9d-6745-443f-baf5-af57153430d8",
               "snapshotUrls": [
-                "https://i.gkd.li/import/12745280",
-                "https://i.gkd.li/import/14293434",
-                "https://i.gkd.li/import/12700191",
-                "https://i.gkd.li/i/14633366",
-                "https://i.gkd.li/i/14834975",
+                "https://i.gkd.li/i/14399355",
+                "https://i.gkd.li/i/19250738"
+              ],
+              "excludeSnapshotUrls": "https://i.gkd.li/i/14532946"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 28,
+          "name": "分段广告-订阅号消息-视频推荐",
+          "desc": "点击[X]-点击[不喜欢此类视频]-点击[确定]",
+          "activityIds": "com.tencent.mm.plugin.brandservice.ui.flutter.BizFlutterTLFlutterViewActivity",
+          "rules": [
+            {
+              "key": 0,
+              "name": "点击[X]",
+              "matches": "[desc=\"订阅号消息\"] +3 View >2 [visibleToUser=true] - View >3 ImageView[index=2][clickable=true]",
+              "exampleUrls": "https://m.gkd.li/57941037/b777c0b1-f8ed-4712-afd6-2e1a72243475",
+              "snapshotUrls": "https://i.gkd.li/i/14436176"
+            },
+            {
+              "preKeys": 0,
+              "key": 1,
+              "name": "点击[不喜欢此类视频]",
+              "matches": "[desc=\"不喜欢此类视频\"][clickable=true]",
+              "exampleUrls": "https://m.gkd.li/57941037/39e8b378-9b55-4838-92af-b28f04402ca4",
+              "snapshotUrls": "https://i.gkd.li/i/14444654"
+            },
+            {
+              "preKeys": 1,
+              "key": 2,
+              "name": "点击[确定]",
+              "matches": "[desc=\"确定\"][clickable=true]",
+              "exampleUrls": "https://m.gkd.li/57941037/590eb619-9987-4edf-98a8-17146ffeda10",
+              "snapshotUrls": "https://i.gkd.li/i/14436190"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 29,
+          "name": "功能类-解锁 Windows 微信",
+          "desc": "点击[解锁]",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".plugin.webwx.ui.WebWXUnlockUI",
+              "anyMatches": [
+                "[text=\"解锁\"][clickable=true][visibleToUser=true]",
+                "@[text=\"解锁\"][clickable=true] < LinearLayout -2 [text^=\"解锁\"][visibleToUser=true]"
+              ],
+              "exampleUrls": "https://m.gkd.li/57941037/85bb6dcd-0d04-46c1-af14-6e4b57ff4dca",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/14490116",
+                "https://i.gkd.li/i/23688962"
+              ]
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 30,
+          "name": "全屏广告-文档页面-腾讯文档APP弹窗",
+          "desc": "点击关闭",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI",
+              "matches": "@TextView[clickable=true] + * > [visibleToUser=true][text^=\"使用 APP\"] <<n [id=\"android:id/content\"]",
+              "exampleUrls": "https://m.gkd.li/57941037/2228f99e-e0a1-4915-864f-d60e3d8580a6",
+              "snapshotUrls": "https://i.gkd.li/i/14533286"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 31,
+          "name": "分段广告-订阅号消息-推荐阅读",
+          "desc": "点击关闭",
+          "activityIds": "com.tencent.mm.plugin.brandservice.ui.flutter.BizFlutterTLFlutterViewActivity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": "View > Button > View[desc$=\"推​荐​\"] > ImageView[index=1][clickable=true][visibleToUser=true]",
+              "exampleUrls": "https://m.gkd.li/101449500/5b815528-1ca2-4016-930e-a3cfb4e5e7ea",
+              "snapshotUrls": "https://i.gkd.li/i/14548701"
+            },
+            {
+              "preKeys": [
+                0
+              ],
+              "key": 1,
+              "matches": "[desc=\"不看此类内容\"]",
+              "snapshotUrls": "https://i.gkd.li/i/14549566"
+            },
+            {
+              "preKeys": [
+                1
+              ],
+              "key": 2,
+              "matches": "[desc=\"确定\"]",
+              "snapshotUrls": "https://i.gkd.li/i/14549567"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 34,
+          "name": "功能类-付款时自动点击[支付]",
+          "actionMaximum": 1,
+          "rules": [
+            {
+              "key": 0,
+              "fastQuery": true,
+              "forcedTime": 100000,
+              "activityIds": ".framework.app.UIPageFragmentActivity",
+              "matches": "ViewGroup + ViewGroup > ViewGroup > [vid=\"kinda_button_impl_wrapper\"][desc=\"支付\"]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/15144570",
+                "https://i.gkd.li/i/15144571",
+                "https://i.gkd.li/i/15360745"
+              ]
+            },
+            {
+              "key": 1,
+              "matchRoot": true,
+              "activityIds": ".plugin.lite.ui.WxaLiteAppTransparentLiteUI",
+              "matches": "[desc^=\"付款方式\"] + Button[desc=\"支付\"][visibleToUser=true]",
+              "snapshotUrls": "https://i.gkd.li/i/23746748"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 35,
+          "name": "分段广告-订阅号文章内广告",
+          "desc": "注意：该规则有概率误触，请谨慎开启",
+          "activityIds": [
+            ".plugin.brandservice.ui.timeline.preload.ui.TmplWebView",
+            ".plugin.webview.ui.tools.fts.MMSosWebViewUI",
+            ".plugin.webview.ui.tools.MMWebViewUI"
+          ],
+          "rules": [
+            {
+              "key": 0,
+              "excludeMatches": [
+                "[text=\"不感兴趣\" || text=\"与我无关\" || text=\"感谢你的反馈\"][visibleToUser=true]"
+              ],
+              "matches": "@View[childCount<5] > [text^=\"广告\"][text.length<4][visibleToUser=true]",
+              "exampleUrls": [
+                "https://e.gkd.li/e73bb653-cc79-455c-958b-38aff6687c37",
+                "https://e.gkd.li/5915f80b-66b9-4441-9d36-3caa3fe1be58"
+              ],
+              "snapshotUrls": [
+                "https://i.gkd.li/i/12642232",
+                "https://i.gkd.li/i/13199281",
+                "https://i.gkd.li/i/14006180",
+                "https://i.gkd.li/i/17093010",
+                "https://i.gkd.li/i/16796663",
+                "https://i.gkd.li/i/16796725",
+                "https://i.gkd.li/i/16798663",
+                "https://i.gkd.li/i/15198455",
+                "https://i.gkd.li/i/17276697"
+              ],
+              "excludeSnapshotUrls": [
+                "https://i.gkd.li/i/15198464"
+              ]
+            },
+            {
+              "preKeys": [
+                0
+              ],
+              "key": 20,
+              "matches": "[text=\"关闭此广告\"][visibleToUser=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/16796729",
+                "https://i.gkd.li/i/17113565"
+              ]
+            },
+            {
+              "preKeys": [
+                0
+              ],
+              "key": 25,
+              "excludeMatches": [
+                "[text=\"感谢你的反馈\"][visibleToUser=true]",
+                "[text=\"关闭此广告\"][visibleToUser=true]"
+              ],
+              "matches": "[text=\"不感兴趣\"][visibleToUser=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/16796666",
                 "https://i.gkd.li/i/16798661",
-                "https://i.gkd.li/i/15198422",
-                "https://i.gkd.li/i/15198459",
+                "https://i.gkd.li/i/15198459"
+              ],
+              "excludeSnapshotUrls": [
+                "https://i.gkd.li/i/15061424",
                 "https://i.gkd.li/i/16796729"
               ]
             },
             {
               "preKeys": [
-                0,
-                1
+                25
               ],
-              "key": 2,
-              "name": "点击「不感兴趣」",
-              "activityIds": [],
-              "excludeMatches": "[text=\"感谢你的反馈\"][visibleToUser=true]",
-              "matches": "[text*=\"广告\"&&text.length<5] <<n View >n [text=\"与我无关\"||text=\"不感兴趣\"||text=\"关闭此广告\"][visibleToUser=true]",
+              "key": 50,
+              "matches": "[text=\"与我无关\"][visibleToUser=true]",
               "snapshotUrls": [
-                "https://i.gkd.li/i/17113565",
-                "https://i.gkd.li/i/18702161",
-                "https://i.gkd.li/i/18702159",
-                "https://i.gkd.li/i/18702157"
-              ]
-            },
-            {
-              "preKeys": [
-                0,
-                1,
-                2
-              ],
-              "key": 10,
-              "name": "点击「与我无关」",
-              "activityIds": [],
-              "action": "clickCenter",
-              "matches": "[text*=\"广告\"&&text.length<5] <<n View >n [text=\"与我无关\"||text=\"不感兴趣\"||text=\"关闭此广告\"][visibleToUser=true]",
-              "snapshotUrls": [
-                "https://i.gkd.li/import/12642238",
-                "https://i.gkd.li/import/14006206",
-                "https://i.gkd.li/i/15198461",
+                "https://i.gkd.li/i/16796674",
+                "https://i.gkd.li/i/16796732",
                 "https://i.gkd.li/i/16798658",
-                "https://i.gkd.li/i/18108538",
-                "https://i.gkd.li/i/19121995",
-                "https://i.gkd.li/i/19281051"
-              ],
-              "excludeSnapshotUrls": [
-                "https://i.gkd.li/i/15061424"
+                "https://i.gkd.li/i/15198461"
               ]
             }
-          ]
+          ],
+          "enable": false
         },
         {
-          "key": 7,
-          "name": "功能类-自动选中发送原图",
-          "desc": "图片和视频选择器-自动选中底部中间的发送原图",
-          "enable": false,
-          "actionMaximum": 1,
-          "activityIds": [
-            "com.tencent.mm.plugin.gallery.ui.AlbumPreviewUI",
-            "com.tencent.mm.plugin.gallery.ui.ImagePreviewUI"
-          ],
-          "rules": [
-            {
-              "key": 1,
-              "anyMatches": [
-                "@[desc^=\"未选中\" || desc^=\"未選定\" || desc^=\"Unselected\"][visibleToUser=true] + [text=\"原图\" || text=\"原圖\" || text=\"Full Image\"]",
-                "[desc^=\"未选中\" || desc^=\"未選定\" || desc^=\"Unselected\"][!(desc*=\"选择\")][text=null][visibleToUser=true]"
-              ],
-              "snapshotUrls": [
-                "https://i.gkd.li/i/16987145",
-                "https://i.gkd.li/i/16987144",
-                "https://i.gkd.li/i/18413281",
-                "https://i.gkd.li/i/14661734",
-                "https://i.gkd.li/i/27852612",
-                "https://i.gkd.li/i/19625049"
-              ],
-              "excludeSnapshotUrls": [
-                "https://i.gkd.li/i/16987141",
-                "https://i.gkd.li/i/16987147",
-                "https://i.gkd.li/i/27852606",
-                "https://i.gkd.li/i/29746331"
-              ]
-            }
-          ]
-        },
-        {
-          "key": 9,
-          "name": "功能类-自动查看原图/原视频",
-          "desc": "浏览图片时自动切换至原图模式",
-          "enable": false,
-          "fastQuery": true,
-          "activityIds": [
-            ".ui.chatting.gallery.ImageGalleryUI",
-            ".ui.LauncherUI"
-          ],
+          "key": 38,
+          "name": "功能类-别人发的语音自动转文字",
+          "desc": "长按语音后自动转文字",
           "rules": [
             {
               "key": 0,
-              "matches": [
-                "Button[text~=\".*原.*\\\\d+(\\\\.\\\\d+)?\\\\s*[KMG]B?\\\\)?$\"]"
-              ],
+              "fastQuery": true,
+              "activityIds": ".ui.LauncherUI",
+              "matches": "@[clickable=true][visibleToUser=true] >(1,2) [text=\"转文字\"]",
               "snapshotUrls": [
-                "https://i.gkd.li/import/13523031",
-                "https://i.gkd.li/i/14661736",
-                "https://i.gkd.li/i/16833732",
-                "https://i.gkd.li/i/17698956",
-                "https://i.gkd.li/i/19515095",
-                "https://i.gkd.li/i/19645122",
-                "https://i.gkd.li/i/25009442"
+                "https://i.gkd.li/i/19246070"
               ]
             }
-          ]
+          ],
+          "enable": false
         },
         {
-          "key": 10,
-          "name": "全屏广告-小程序部分通用广告",
-          "desc": "包括部分开屏广告，弹窗广告等",
-          "enable": false,
-          "matchTime": 10000,
+          "key": 39,
+          "name": "开屏广告-微信小程序",
+          "fastQuery": true,
+          "matchTime": 5000,
+          "forcedTime": 5000,
+          "priorityTime": 5000,
           "activityIds": [
             "com.tencent.mm.plugin.appbrand.ui.AppBrandUI",
             "com.tencent.mm.plugin.appbrand.launching.AppBrandLaunchProxyUI"
@@ -3837,323 +4050,189 @@
           "rules": [
             {
               "key": 0,
-              "name": "开屏广告-1",
               "actionDelay": 800,
-              "forcedTime": 10000,
-              "fastQuery": true,
               "matches": [
-                "[text=\"广告\" || text=\"廣告\"][visibleToUser=true]",
-                "[text=\"跳过\" || text=\"跳過\"][visibleToUser=true]"
+                "[text=\"广告\"]",
+                "[text=\"跳过\"][visibleToUser=true]"
               ],
               "snapshotUrls": [
-                "https://i.gkd.li/import/12701979",
-                "https://i.gkd.li/import/12777076",
-                "https://i.gkd.li/import/12785012",
-                "https://i.gkd.li/import/12785183",
-                "https://i.gkd.li/import/13306883",
-                "https://i.gkd.li/import/12785246",
-                "https://i.gkd.li/import/13407275",
+                "https://i.gkd.li/i/12785183",
                 "https://i.gkd.li/i/15108441"
+              ]
+            }
+          ],
+          "order": -10
+        },
+        {
+          "key": 40,
+          "name": "其他-小程序广告",
+          "desc": "点击关闭",
+          "fastQuery": true,
+          "activityIds": [
+            ".plugin.appbrand.ui.AppBrandUI00",
+            ".plugin.appbrand.ui.AppBrandUI01",
+            ".plugin.appbrand.ui.AppBrandUI02",
+            ".plugin.appbrand.ui.AppBrandUI03",
+            ".plugin.appbrand.ui.AppBrandUI04"
+          ],
+          "rules": [
+            {
+              "key": 0,
+              "name": "全屏广告-小程序弹窗广告",
+              "matches": [
+                "[text=\"广告\"]",
+                "@ImageView[width<150 && width>60][visibleToUser=true] < FrameLayout < FrameLayout <2 FrameLayout[childCount=2] <5 FrameLayout[childCount=5 && index=1]"
+              ],
+              "snapshotUrls": [
+                "https://i.gkd.li/i/19795409",
+                "https://i.gkd.li/i/16920797"
               ]
             },
             {
               "key": 1,
-              "name": "弹窗广告",
-              "matchTime": 20000,
-              "actionCd": 300,
-              "actionDelay": 300,
-              "resetMatch": "app",
-              "fastQuery": true,
-              "excludeMatches": "[text=\"跳过\" || text=\"跳過\"][visibleToUser=true]",
+              "name": "全屏广告-关闭已获得奖励的弹窗广告",
               "matches": [
-                "ImageView[childCount=0][visibleToUser=true] < FrameLayout < @FrameLayout[visibleToUser=true] <2 * - * >(4,5) [text=\"广告\"||text=\"查看详情\"]"
+                "[text=\"已获得奖励\"]",
+                "[text=\"关闭\"][visibleToUser=true]"
               ],
-              "snapshotUrls": [
-                "https://i.gkd.li/i/13459614",
-                "https://i.gkd.li/i/16943989",
-                "https://i.gkd.li/i/16920797",
-                "https://i.gkd.li/import/12926021"
-              ],
-              "excludeSnapshotUrls": "https://i.gkd.li/i/16958795"
+              "snapshotUrls": "https://i.gkd.li/i/19795527"
             },
             {
               "key": 2,
-              "name": "京东购物小程序-低价包邮广告",
-              "actionDelay": 500,
-              "actionMaximum": 1,
-              "resetMatch": "activity",
-              "matches": "View[childCount=8] > View[index=6] > View[childCount=4] > Image[visibleToUser=true]",
-              "snapshotUrls": [
-                "https://i.gkd.li/import/13298294",
-                "https://i.gkd.li/import/14156176"
-              ]
+              "name": "局部广告-关闭\"添加到我的小程序\"弹窗",
+              "matches": "[text=\"+\" && text.length=1]",
+              "snapshotUrls": "https://i.gkd.li/i/19919359"
             },
             {
               "key": 3,
-              "name": "开屏广告-2",
-              "matchRoot": true,
-              "actionCd": 500,
-              "matches": "@TextView[text*=\"跳过\"] < View < * < WebView < * < * < * < * < * < * < * < * < * <2 FrameLayout[childCount=2] < * < [id=\"android:id/content\"]",
-              "snapshotUrls": "https://i.gkd.li/i/26677309"
-            }
-          ]
-        },
-        {
-          "key": 14,
-          "name": "分段广告-小程序-内部广告",
-          "enable": false,
-          "fastQuery": true,
-          "activityIds": "com.tencent.mm.plugin.appbrand.ui.AppBrandUI",
-          "rules": [
-            {
-              "key": 0,
-              "name": "【广告】0",
-              "matches": "FrameLayout[childCount=3] >n FrameLayout > FrameLayout > [text=\"广告\"][visibleToUser=true]",
-              "excludeMatches": "FrameLayout > TextView + FrameLayout > TextView[text=\"跳过\"]",
-              "snapshotUrls": [
-                "https://i.gkd.li/import/13199282",
-                "https://i.gkd.li/import/13407275"
-              ]
-            },
-            {
-              "key": 1,
-              "name": "【广告】1",
-              "matches": "Image[text=\"feedback_icon\"] - [text=\"广告\"]",
-              "snapshotUrls": "https://i.gkd.li/import/13378208"
-            },
-            {
-              "preKeys": [
-                0,
-                1
-              ],
-              "key": 11,
-              "name": "点击原因【不感兴趣】",
-              "matches": "[text=\"不感兴趣\"][visibleToUser=true]",
-              "snapshotUrls": "https://i.gkd.li/import/13200044"
-            },
-            {
-              "preKeys": 11,
-              "key": 12,
-              "name": "点击原因【与我无关】",
-              "matches": "[text=\"与我无关\"][visibleToUser=true]",
-              "snapshotUrls": "https://i.gkd.li/import/13200048"
-            }
-          ]
-        },
-        {
-          "key": 17,
-          "name": "青少年模式",
-          "desc": "关闭青少年模式提示弹窗",
-          "enable": false,
-          "fastQuery": true,
-          "matchTime": 10000,
-          "actionMaximum": 1,
-          "resetMatch": "app",
-          "activityIds": [
-            ".plugin.finder.",
-            ".ui.LauncherUI"
-          ],
-          "rules": [
-            {
-              "key": 0,
-              "matches": "@[text=\"我知道了\"][index=parent.childCount.minus(1)] <n LinearLayout > [text^=\"为呵护未成年人健康成长\"][visibleToUser=true]",
-              "snapshotUrls": [
-                "https://i.gkd.li/i/13538145",
-                "https://i.gkd.li/i/13575195",
-                "https://i.gkd.li/i/14735456",
-                "https://i.gkd.li/i/14896723",
-                "https://i.gkd.li/i/18135103",
-                "https://i.gkd.li/i/19683937"
-              ]
-            },
-            {
-              "key": 1,
-              "matches": "@[text=\"不再提醒\"][clickable=true] <2 [index=parent.childCount.minus(1)] -n [text^=\"为呵护未成年人健康成长\"][visibleToUser=true]",
-              "snapshotUrls": "https://i.gkd.li/i/24796791"
-            }
-          ]
-        },
-        {
-          "key": 18,
-          "name": "功能类-青少年模式自动点击验证密码",
-          "desc": "点击“验证密码”以申请临时访问",
-          "enable": false,
-          "actionMaximum": 1,
-          "matchTime": 10000,
-          "activityIds": [
-            "com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI",
-            "com.tencent.mm.plugin.teenmode.ui.AuthorizationRequestUI"
-          ],
-          "rules": [
-            {
-              "key": 0,
+              "name": "局部广告1-点击【广告】",
               "matches": [
-                "[text=\"申请今天临时访问\"]",
-                "[text=\"验证密码\"]"
+                "FrameLayout[childCount=2] > ViewGroup[childCount>1] > FrameLayout[childCount=1 && index=0] + FrameLayout[childCount=1]",
+                "View[childCount=1] > View[childCount=3] > [text=\"广告\" || desc=\"广告\"][index=1][visibleToUser=true]"
               ],
               "snapshotUrls": [
-                "https://i.gkd.li/import/13631987",
-                "https://i.gkd.li/import/13588338",
-                "https://i.gkd.li/i/14050004"
-              ]
-            }
-          ]
-        },
-        {
-          "key": 19,
-          "name": "功能类-订阅号-展开更早的消息",
-          "desc": "自动展开订阅号历史消息",
-          "enable": false,
-          "activityIds": "com.tencent.mm.plugin.brandservice.ui.timeline.BizTimeLineUI",
-          "rules": [
-            {
-              "key": 0,
-              "fastQuery": true,
-              "matches": "@[clickable=true] > [text=\"展开更早的消息\"]",
-              "snapshotUrls": "https://i.gkd.li/import/13790550"
-            },
-            {
-              "key": 1,
-              "matches": "[desc=\"展开更早的消息\"]",
-              "snapshotUrls": "https://i.gkd.li/import/13790949"
-            }
-          ]
-        },
-        {
-          "key": 21,
-          "name": "分段广告-订阅号消息页面广告",
-          "desc": "自动点击“x”",
-          "enable": false,
-          "activityIds": [
-            ".plugin.brandservice.ui.flutter.BizFlutterTLFlutterViewActivity"
-          ],
-          "rules": [
-            {
-              "key": 0,
-              "name": "点击[X]-1",
-              "matches": "View[childCount>=2][desc!=\"发现\"] >n [name$=\"View\"][desc.length>=1][desc!=\"发现\"] - View[desc$=\"推​荐​\" || desc$=\"推​薦​\"][childCount>=2][desc!=\"发现\"] > ImageView[clickable=true][visibleToUser=true][index=parent.childCount.minus(1)][width<100&&height<100][clickable=true]",
-              "snapshotUrls": [
-                "https://i.gkd.li/i/14436176",
-                "https://i.gkd.li/i/14392392",
-                "https://i.gkd.li/i/14548701",
-                "https://i.gkd.li/i/22870358"
-              ]
-            },
-            {
-              "key": 1,
-              "name": "点击[X]-2",
-              "matches": "Button[desc.length>0][childCount>=2][desc.length>=1] > ImageView[desc.length>=1][childCount>0] + @ImageView[index!=0][clickable=true][visibleToUser=true][width<100&&height<100][clickable=true] + View[desc.length=null]",
-              "snapshotUrls": [
-                "https://i.gkd.li/i/22870407",
-                "https://i.gkd.li/i/22870408",
-                "https://i.gkd.li/i/22870410",
-                "https://i.gkd.li/i/23693851",
-                "https://i.gkd.li/i/23832813"
+                "https://i.gkd.li/i/19796902",
+                "https://i.gkd.li/i/19919301"
               ]
             },
             {
               "preKeys": [
-                0,
-                1
+                3
               ],
-              "key": 10,
-              "name": "点击[不喜欢此类视频]",
-              "activityIds": [],
-              "anyMatches": [
-                "[desc=\"不喜欢此类视频\"][clickable=true]",
-                "[desc=\"不看此类内容\"][clickable=true]",
-                "[desc=\"不看此類內容\"][clickable=true]",
-                "[desc=\"不看此官方賬號內容\"][clickable=true]"
-              ],
-              "snapshotUrls": [
-                "https://i.gkd.li/i/14444654",
-                "https://i.gkd.li/i/14549566",
-                "https://i.gkd.li/i/21343537",
-                "https://i.gkd.li/i/22870531",
-                "https://i.gkd.li/i/22870532"
-              ]
+              "key": 4,
+              "name": "局部广告1-点击【不感兴趣】",
+              "matches": "[text=\"不感兴趣\" || desc=\"不感兴趣\"][visibleToUser=true]"
             },
             {
-              "preKeys": 10,
-              "key": 15,
-              "name": "点击[确定]",
-              "activityIds": [],
-              "matches": "[desc=\"确定\"||desc=\"確定\"][clickable=true]",
-              "snapshotUrls": [
-                "https://i.gkd.li/i/14436190",
-                "https://i.gkd.li/i/14549567",
-                "https://i.gkd.li/i/21343507",
-                "https://i.gkd.li/i/21792697",
-                "https://i.gkd.li/i/22870535"
-              ]
+              "preKeys": [
+                4
+              ],
+              "key": 5,
+              "name": "局部广告1-【与我无关】",
+              "matches": "[text=\"与我无关\" || desc=\"与我无关\"][visibleToUser=true]"
+            },
+            {
+              "key": 6,
+              "actionCd": 2500,
+              "forcedTime": 5000,
+              "name": "局部广告2-点击【广告】",
+              "excludeMatches": [
+                "[text=\"跳过\"]",
+                "[desc=\"不感兴趣\"]",
+                "[desc=\"与我无关\"]"
+              ],
+              "matches": "[desc=\"广告\" && height<35][visibleToUser=true]",
+              "snapshotUrls": "https://i.gkd.li/i/19928443"
+            },
+            {
+              "preKeys": [
+                6
+              ],
+              "key": 7,
+              "name": "局部广告2-点击【不感兴趣】",
+              "matches": "[desc=\"不感兴趣\"][visibleToUser=true]"
+            },
+            {
+              "preKeys": [
+                7
+              ],
+              "key": 8,
+              "name": "局部广告2-【与我无关】",
+              "matches": "[desc=\"与我无关\"][visibleToUser=true]"
             }
-          ]
-        },
-        {
-          "key": 22,
-          "name": "功能类-收款付款后自动点击完成/返回",
-          "desc": "支付完成后自动点击完成或返回按钮",
-          "enable": false,
-          "matchRoot": true,
-          "fastQuery": true,
-          "activityIds": [
-            "com.tencent.mm.framework.app.UIPageFragmentActivity",
-            ".ui.LauncherUI",
-            ".plugin.lite.ui.WxaLiteAppTransparentLiteUI",
-            ".plugin.lite.ui.WxaLiteAppLiteUI"
           ],
-          "rules": [
-            {
-              "matches": [
-                "[text=\"支付成功\"||text*=\"已收款\"||desc=\"支付成功\"||desc*=\"已收款\"]",
-                "[text*=\"￥\"||text*=\"¥\"||desc*=\"￥\"||desc*=\"¥\"]",
-                "[text=\"完成\"||text=\"返回商家\"||desc=\"完成\"||desc=\"返回商家\"||vid=\"actionbar_up_indicator\"]"
-              ],
-              "snapshotUrls": [
-                "https://i.gkd.li/i/14399355",
-                "https://i.gkd.li/i/14558398",
-                "https://i.gkd.li/i/14662147",
-                "https://i.gkd.li/i/16215946",
-                "https://i.gkd.li/i/18348017",
-                "https://i.gkd.li/i/31693084"
-              ],
-              "excludeSnapshotUrls": [
-                "https://i.gkd.li/i/14532946"
-              ]
-            }
-          ]
+          "enable": false
         },
         {
-          "key": 23,
-          "name": "功能类-自动语音转文字",
-          "desc": "点击语音旁边的转文字/长按语音后点击转文字",
-          "enable": false,
+          "key": 41,
+          "name": "功能类-语音/视频通话呼入10秒后自动点击接听",
           "rules": [
             {
-              "fastQuery": true,
+              "matchTime": 15000,
+              "actionDelay": 10000,
               "activityIds": [
-                ".ui.LauncherUI",
-                ".ui.chatting.ChattingUI",
-                ".ui.chatting.variants.ChattingMainUI"
+                ".plugin.voip.ui.VideoActivity",
+                ".ui.LauncherUI"
               ],
-              "anyMatches": [
-                "@[clickable=true] >(1,2) [text=\"转文字\"]",
-                "@[clickable=true] -2 FrameLayout >2 [desc^=\"语音\" && desc$=\"未播放\"] + [text~=\"(?is)[0-9].*\"]"
-              ],
+              "matches": "Button[desc=\"接听\"][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/fbfea6ba-ce43-4641-a919-9c21fa49dc73",
               "snapshotUrls": [
-                "https://i.gkd.li/i/14497389",
-                "https://i.gkd.li/i/14538322",
-                "https://i.gkd.li/i/19774491",
-                "https://i.gkd.li/i/19792042",
-                "https://i.gkd.li/i/18135057",
-                "https://i.gkd.li/i/24989479",
-                "https://i.gkd.li/i/25002786"
-              ],
-              "excludeSnapshotUrls": [
-                "https://i.gkd.li/i/21792783"
+                "https://i.gkd.li/i/18225086",
+                "https://i.gkd.li/i/23295677"
               ]
             }
-          ]
+          ],
+          "enable": false
+        },
+        {
+          "key": 42,
+          "name": "功能类-自动接龙",
+          "desc": "手动点接龙后点击加号再点击发送",
+          "fastQuery": true,
+          "activityIds": ".plugin.groupsolitaire.ui.GroupSolitatireEditUI",
+          "rules": [
+            {
+              "key": 0,
+              "matches": "@[desc=\"添加\"] -n LinearLayout > [text^=\"由\"][text*=\"发起接龙\"][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/5f446d2a-432f-4dca-9bb7-81eba83713c6",
+              "snapshotUrls": "https://i.gkd.li/i/21705413"
+            },
+            {
+              "preKeys": [
+                0
+              ],
+              "matches": "@[text=\"发送\"] < LinearLayout < LinearLayout < LinearLayout - [vid=\"actionbar_up_indicator\"][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/30f0f903-0a1a-422e-991c-02b7cbedc2da",
+              "snapshotUrls": "https://i.gkd.li/i/21705384"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 43,
+          "name": "功能类-自动点击未读消息（头像右上角为数字）",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".ui.LauncherUI",
+              "matches": "TextView[childCount=0] - ImageView[childCount=0] < RelativeLayout[childCount=2] < LinearLayout < @LinearLayout[clickable=true][visibleToUser=true] <n ListView < RelativeLayout < FrameLayout < FrameLayout < FrameLayout < ViewGroup < FrameLayout < FrameLayout < [id=\"android:id/content\"]",
+              "snapshotUrls": "https://i.gkd.li/i/23711037"
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 44,
+          "name": "功能类-自动点击未读消息（头像右上角为红点）",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".ui.LauncherUI",
+              "matches": "ImageView[childCount=0] - ImageView[childCount=0] < RelativeLayout[childCount=2] < LinearLayout < @LinearLayout[clickable=true][visibleToUser=true] <n ListView < RelativeLayout < FrameLayout < FrameLayout < FrameLayout < ViewGroup < FrameLayout < FrameLayout < [id=\"android:id/content\"]",
+              "snapshotUrls": "https://i.gkd.li/i/23711037"
+            }
+          ],
+          "enable": false
         }
       ]
     },
@@ -4655,29 +4734,29 @@
       "groups": [
         {
           "key": 0,
-          "name": "全屏广告-横幅提示",
+          "name": "局部广告-\"用语雀公众号\"横幅提示",
           "desc": "点x取消提示",
-          "activityIds": "com.yuque.mobile.android.app.rn.activity.ReactNativeMainActivity",
           "rules": [
             {
+              "activityIds": "com.yuque.mobile.android.app.rn.activity.ReactNativeMainActivity",
               "matches": "TextView[text=\"了解更多\"] + ViewGroup[clickable=true]",
-              "snapshotUrls": "https://i.gkd.li/import/12911014"
+              "snapshotUrls": "https://i.gkd.li/i/12911014"
             }
           ],
           "enable": false
         },
         {
-          "enable": false,
           "key": 1,
           "name": "功能类-自动原图",
           "desc": "如果没有勾选原图, 则勾选",
-          "activityIds": "com.yuque.mobile.android.app.rn.activity.ReactNativeMainActivity",
           "rules": [
             {
+              "activityIds": "com.yuque.mobile.android.app.rn.activity.ReactNativeMainActivity",
               "matches": "ViewGroup[desc=\"原图未勾选\"][clickable=true][childCount=2]",
-              "snapshotUrls": "https://i.gkd.li/import/12911013"
+              "snapshotUrls": "https://i.gkd.li/i/12911013"
             }
-          ]
+          ],
+          "enable": false
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T08:52:46.576Z",
+  "generatedAt": "2026-12-11T10:21:49.466Z",
   "installedPackageCount": 557,
   "selectedAppCount": 31,
   "globalGroupsSource": "AIsouler",
@@ -57,7 +57,7 @@
       "version": 75,
       "apps": 693,
       "matched": 25,
-      "selected": 1
+      "selected": 4
     }
   ],
   "selectedSources": [
@@ -336,14 +336,14 @@
     },
     {
       "id": "com.ss.android.ugc.aweme",
-      "source": "ganlinte",
-      "subscription": "甘霖的GKD订阅",
-      "timestamp": 1779169897,
+      "source": "mrlctate",
+      "subscription": "Mrlc的战神—天下无敌",
+      "timestamp": 1796970191,
       "richness": {
-        "groups": 14,
-        "rules": 21,
-        "urls": 25,
-        "score": 14705
+        "groups": 12,
+        "rules": 19,
+        "urls": 43,
+        "score": 12699
       },
       "preferred": false
     },
@@ -362,14 +362,14 @@
     },
     {
       "id": "com.tencent.mm",
-      "source": "MengNianxiaoyao",
-      "subscription": "梦念逍遥のGKD订阅",
-      "timestamp": 1790684653,
+      "source": "mrlctate",
+      "subscription": "Mrlc的战神—天下无敌",
+      "timestamp": 1796970567,
       "richness": {
-        "groups": 14,
-        "rules": 43,
-        "urls": 170,
-        "score": 15800
+        "groups": 26,
+        "rules": 53,
+        "urls": 98,
+        "score": 27884
       },
       "preferred": false
     },
@@ -427,9 +427,9 @@
     },
     {
       "id": "com.yuque.mobile.android.app",
-      "source": "ganlinte",
-      "subscription": "甘霖的GKD订阅",
-      "timestamp": 1779169897,
+      "source": "mrlctate",
+      "subscription": "Mrlc的战神—天下无敌",
+      "timestamp": 1796968496,
       "richness": {
         "groups": 2,
         "rules": 2,
